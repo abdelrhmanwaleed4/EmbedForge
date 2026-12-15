@@ -38,7 +38,7 @@ export const STRINGS = {
     scrubNote: 'Basic pattern scrubbing only — it can miss things. Always review the output yourself before sharing it.',
     search: 'Search messages…',
     exportHtml: 'Export HTML report',
-    exportJson: 'Export redacted JSON',
+    exportJson: 'Export JSON',
     statsMessages: 'messages',
     statsMembers: 'members',
     statsRedacted: 'items scrubbed',
@@ -90,7 +90,7 @@ export const STRINGS = {
     scrubNote: 'تنقيح أساسي بالأنماط فقط — قد يفوته بعض العناصر. راجع النتيجة بنفسك دائمًا قبل مشاركتها.',
     search: 'ابحث في الرسائل…',
     exportHtml: 'تصدير تقرير HTML',
-    exportJson: 'تصدير JSON منقّح',
+    exportJson: 'تصدير JSON',
     statsMessages: 'رسالة',
     statsMembers: 'عضو',
     statsRedacted: 'عنصر مخفي',
@@ -110,3 +110,73 @@ export const STRINGS = {
 export function t(lang) {
   return STRINGS[lang] || STRINGS.en;
 }
+
+Object.assign(STRINGS.en, {
+  tagline: 'Discord embed studio', tabComposer: 'Studio', templates: 'Template library',
+  studioLabel: 'A WORKSPACE FOR DISCORD CREATORS', heroStart: 'Build better', heroAccent: 'embeds.',
+  heroCopy: 'From a first welcome to your next big release. Pick a template, make it yours, and export the code.',
+  workspace: 'Composer workspace', localOnly: 'Runs locally', importJson: 'Import JSON',
+  browseTemplates: 'Browse templates', templateSearch: 'Find a template…', preset: 'Choose a template',
+  editHeading: 'Embed editor', previewHint: 'Changes appear as you type', live: 'LIVE',
+  previewChannel: 'embed-preview', previewBot: 'Beacon Studio', code: 'Export code',
+  fAuthor: 'Author', fFooter: 'Footer', fUrl: 'Title link', fImage: 'Image URL', fThumbnail: 'Thumbnail URL',
+  titlePlaceholder: 'Give your embed a title', descriptionPlaceholder: 'Write a message… Discord markdown is supported.',
+  detailTitle: 'Links, media & footer', mediaNote: 'Image URLs are included in exports. The preview marks their positions without loading them.',
+  downloadJson: 'Save JSON', copy: 'Copy code', copyFailed: 'Could not copy. Select the code to copy it manually.',
+  botSpotlight: 'BOT SPOTLIGHT', fvoxCopy: 'A Discord bot for moderation, tickets, server logs, and more. Try the Ticket panel template for a setup like FVox.',
+  openFvox: 'Open FVox dashboard', byCreator: 'FROM THE CREATOR', contactTitle: 'Contact the creator',
+  contactCopy: 'Questions, ideas or feedback? Find Abdelrahman’s contact links on his site.', openContact: 'Visit Abdelrahman’s site',
+  footerPrivacy: 'No Discord login or bot token required. This tool does not post to your server.',
+  importHint: 'Paste a single rich embed or a payload with exactly one embed. Importing replaces the current draft.',
+  importApply: 'Load embed', cancel: 'Cancel', imported: 'Imported embed',
+  importError: 'Could not import this JSON. Check that it contains one supported rich embed with valid text, color, links and fields.',
+  allGroups: 'All categories', noTemplates: 'No matching templates.', filterPrompt: 'Select a preset…',
+  libraryCount: '{n} presets · {g} categories', itemSelect: 'Choose a category or search the full library.',
+  blankContext: 'Start from a blank canvas', replaceDraft: 'Replace your current edits with this template?',
+  limitStatus: 'Check the highlighted limits before you export.', readyStatus: 'Within Discord limits',
+  emptyStatus: 'Add text or an image to start.', imageMark: 'Embed image (not loaded)', thumbMark: 'Thumbnail',
+  moveUp: 'Move field up', moveDown: 'Move field down', js: 'discord.js', py: 'discord.py', json: 'API JSON',
+});
+Object.assign(STRINGS.ar, {
+  tagline: 'استوديو إمبيدات ديسكورد', tabComposer: 'الاستوديو', templates: 'مكتبة القوالب',
+  studioLabel: 'مساحة لصنّاع مجتمعات ديسكورد', heroStart: 'صمّم إمبيدات', heroAccent: 'على ذوقك.',
+  heroCopy: 'من أول رسالة ترحيب لحد إعلان إصدارك الجاي. اختار قالب، عدّله زي ما تحب، وصدّر الكود.',
+  workspace: 'مساحة التحرير', localOnly: 'يعمل محليًا', importJson: 'استيراد JSON',
+  browseTemplates: 'تصفّح القوالب', templateSearch: 'دوّر على قالب…', preset: 'اختار قالب',
+  editHeading: 'محرّر الإمبيد', previewHint: 'التعديلات بتظهر وإنت بتكتب', live: 'مباشر',
+  previewChannel: 'معاينة-الإمبيد', previewBot: 'بيكون ستوديو', code: 'تصدير الكود',
+  fAuthor: 'اسم الكاتب', fFooter: 'التذييل', fUrl: 'رابط العنوان', fImage: 'رابط الصورة', fThumbnail: 'رابط الصورة المصغّرة',
+  titlePlaceholder: 'اكتب عنوان الإمبيد', descriptionPlaceholder: 'اكتب رسالة… تقدر تستخدم تنسيق ديسكورد.',
+  detailTitle: 'الروابط والصور والتذييل', mediaNote: 'روابط الصور بتدخل في التصدير. المعاينة بتبيّن مكان الصور من غير ما تحمّلها.',
+  downloadJson: 'حفظ JSON', copy: 'نسخ الكود', copyFailed: 'النسخ ما اشتغلش. ظلّل الكود وانسخه يدويًا.',
+  botSpotlight: 'بوت تحت الضوء', fvoxCopy: 'بوت ديسكورد للإشراف والتذاكر والسجلات ومزايا تانية. جرّب قالب لوحة التذاكر لو عايز تعمل لوحة شبه اللي في FVox.',
+  openFvox: 'افتح لوحة تحكم FVox', byCreator: 'من صاحب المشروع', contactTitle: 'تواصل مع صاحب المشروع',
+  contactCopy: 'عندك سؤال أو فكرة أو ملاحظة؟ روابط التواصل مع عبدالرحمن موجودة على موقعه.', openContact: 'افتح موقع عبدالرحمن',
+  footerPrivacy: 'مفيش تسجيل دخول لديسكورد ولا توكن. الأداة ما بتبعتش حاجة لسيرفرك.',
+  importHint: 'الصق إمبيد غني واحد أو حمولة فيها إمبيد واحد بالضبط. الاستيراد هيستبدل المسودة الحالية.',
+  importApply: 'حمّل الإمبيد', cancel: 'إلغاء', imported: 'إمبيد مستورد',
+  importError: 'الاستيراد ما اشتغلش. اتأكد إن الـJSON فيه إمبيد واحد مدعوم وإن النص واللون والروابط والحقول سليمة.',
+  allGroups: 'كل التصنيفات', noTemplates: 'مفيش قوالب مطابقة.', filterPrompt: 'اختار قالب…',
+  libraryCount: '{n} قالب · {g} تصنيفات', itemSelect: 'اختار تصنيف أو دوّر في المكتبة كلها.',
+  blankContext: 'ابدأ من صفحة فاضية', replaceDraft: 'تستبدل تعديلاتك الحالية بالقالب ده؟',
+  limitStatus: 'راجع الحدود اللي ظهرت قبل التصدير.', readyStatus: 'ضمن حدود ديسكورد',
+  emptyStatus: 'ضيف نص أو صورة عشان تبدأ.', imageMark: 'مكان الصورة (بدون تحميل)', thumbMark: 'صورة مصغّرة',
+  moveUp: 'حرّك الحقل لفوق', moveDown: 'حرّك الحقل لتحت', js: 'discord.js', py: 'discord.py', json: 'API JSON',
+  validationLabels: { title:'العنوان', description:'الوصف', footer:'التذييل', author:'الكاتب', field:'حقل', name:'الاسم', value:'القيمة', exceeded:'أطول من الحد', tooMany:'عدد الحقول أكبر من الحد', total:'مجموع الحروف أكبر من', color:'اللون لازم يكون بصيغة #RRGGBB', link:'الرابط لازم يبدأ بـ https:// أو http:// ويكون كامل', incomplete:'اكتب اسم وقيمة لكل حقل' },
+});
+
+Object.assign(STRINGS.en, {
+  studioLabel: 'EMBEDFORGE STUDIO', heroStart: 'Design a Discord embed',
+  heroCopy: 'Preview it as you work. Export it when it’s ready.',
+  browseTemplates: 'Templates', editHeading: 'Edit embed', editJump: 'Edit embed ↓',
+  previewChannel: 'preview', code: 'View export code',
+});
+Object.assign(STRINGS.ar, {
+  studioLabel: 'EMBEDFORGE STUDIO', heroStart: 'صمّم إمبيد لديسكورد',
+  heroCopy: 'شوف شكله وإنت بتعدّل، وصدّر الكود لما يبقى جاهز.',
+  browseTemplates: 'القوالب', editHeading: 'عدّل الإمبيد', editJump: 'عدّل الإمبيد ↓',
+  previewChannel: 'معاينة', code: 'عرض كود التصدير',
+});
+
+Object.assign(STRINGS.en, { indexNote: 'STUDIO / 01', identityCaption: 'Create, preview, and export Discord embeds in one place.', preview: 'Discord preview' });
+Object.assign(STRINGS.ar, { indexNote: 'الاستوديو / 01', identityCaption: 'صمّم إمبيدات ديسكورد وعاينها وصدّرها من مكان واحد.', preview: 'معاينة ديسكورد' });
