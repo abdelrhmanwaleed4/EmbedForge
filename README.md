@@ -6,8 +6,13 @@ Design Discord embeds for any channel. Start with one of **28 presets in 8 categ
 
 ## Open the studio
 
-- Open `EmbedForge-Studio.html` directly if you have the standalone download.
-- To run the source, use a static server in the project folder. Opening the source `index.html` directly may block its JavaScript modules.
+**Run it from the GitHub download (no install):**
+
+1. At the top of this repository, choose **Code → Download ZIP**.
+2. Extract the ZIP, then open the extracted `EmbedForge-main` folder.
+3. Double-click [`EmbedForge-Studio.html`](EmbedForge-Studio.html) to open the standalone studio in your browser.
+
+Don't double-click `index.html`: it is the source entry point, and browsers can block its JavaScript when opened as a local file. If you're working on the source, run a static server in the project folder instead:
 
 ```sh
 python3 -m http.server 8000
