@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>EmbedForge — Discord log embed composer</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+</head>
+<body>
+<header class="app-header">
+  <span class="app-logo">Embed<span class="lens">Forge</span></span>
+  <span class="app-tagline" data-i18n="tagline"></span>
+  <nav class="tabs">
+    <button class="tab active" id="tab-composer" data-i18n="tabComposer"></button>
+    <button class="tab" id="tab-viewer" data-i18n="tabViewer"></button>
+  </nav>
+  <button class="secondary" id="btn-lang"></button>
+</header>
+
+<div class="error-banner hidden" id="error"></div>
+
+<!-- ================= Composer ================= -->
+<main id="composer-pane" class="composer-layout">
+  <section class="pane form-pane">
+    <h2 data-i18n="templates"></h2>
+    <select id="template-select" class="select"></select>
+
+    <h2 data-i18n="fTitle"></h2>
+    <div class="with-count"><input id="f-title" maxlength="600"><span class="counter" id="count-title"></span></div>
+
+    <h2 data-i18n="fDescription"></h2>
+    <div class="with-count"><textarea id="f-description" rows="3"></textarea><span class="counter" id="count-description"></span></div>
+
+    <div class="grid-2">
+      <div>
+        <h2 data-i18n="fColor"></h2>
+        <div class="color-row">
+          <input type="color" id="f-color" value="#5865F2">
+          <input id="f-color-hex" class="mono" placeholder="#5865F2">
+        </div>
+      </div>
+      <div>
+        <h2 data-i18n="fAuthor"></h2>
+        <input id="f-author">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h2 data-i18n="fFooter"></h2>
+        <input id="f-footer">
+      </div>
+      <div>
+        <h2 data-i18n="fUrl"></h2>
+        <input id="f-url" class="mono" placeholder="https://…">
+      </div>
+    </div>
+
+    <label class="toggle"><input type="checkbox" id="f-timestamp" checked><span data-i18n="fTimestamp"></span></label>
+
+    <h2 data-i18n="fields"></h2>
+    <div id="fields-list"></div>
+    <button class="secondary" id="btn-add-field" data-i18n="addField"></button>
+
+    <div id="warnings" class="warnings"></div>
+  </section>
+
+  <section class="pane preview-pane">
+    <h2 data-i18n="preview"></h2>
+    <div class="preview-box" id="preview"></div>
+
+    <h2 data-i18n="code"></h2>
+    <div class="code-tabs">
+      <button class="tab active" id="code-tab-js">discord.js</button>
+      <button class="tab" id="code-tab-json">API JSON</button>
+      <button class="copy-btn" id="btn-copy" data-i18n="copy"></button>
+    </div>
+    <pre class="code-output" id="code-output"></pre>
+  </section>
+</main>
+
+<!-- ================= Viewer ================= -->
+<main id="viewer-pane" hidden>
+  <div class="controls viewer-controls" id="viewer-controls" hidden>
+    <label class="toggle"><input type="checkbox" id="opt-anonymize"><span data-i18n="anonymize"></span></label>
+    <label class="toggle"><input type="checkbox" id="opt-scrub"><span data-i18n="scrub"></span></label>
+    <input class="search-input" id="search" data-i18n-placeholder="search" type="search">
+    <button class="secondary" id="btn-export-json" data-i18n="exportJson"></button>
+    <button id="btn-export-html" data-i18n="exportHtml"></button>
+    <p class="scrub-note" data-i18n="scrubNote"></p>
+  </div>
+
+  <section class="dropzone" id="dropzone">
+    <h1 data-i18n="dropTitle"></h1>
+    <p><span data-i18n="dropOr"></span></p>
+    <div class="actions">
+      <button id="btn-choose" data-i18n="chooseFile"></button>
+      <button class="secondary" id="btn-sample" data-i18n="loadSample"></button>
+    </div>
+    <p class="privacy" data-i18n="privacyNote"></p>
+    <input type="file" id="file-input" accept=".json,application/json" hidden>
+  </section>
+
+  <section class="log-meta" id="meta" hidden></section>
+  <section class="messages" id="messages"></section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
