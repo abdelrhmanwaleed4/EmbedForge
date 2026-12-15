@@ -1,0 +1,136 @@
+{
+  "guild": { "id": "900000000000000001", "name": "Nebula Lounge", "iconUrl": "" },
+  "channel": { "id": "900000000000000002", "type": "GuildTextChat", "name": "mod-log", "topic": "Moderation notes" },
+  "dateRange": { "after": null, "before": null },
+  "messages": [
+    {
+      "id": "910000000000000101",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:02:11+00:00",
+      "timestampEdited": null,
+      "isPinned": true,
+      "content": "Starting tonight's moderation review. Please keep everything in this thread. **Rules apply as usual.**",
+      "author": { "id": "800000000000000011", "name": "kite", "nickname": "Kite", "color": "#5865F2", "isBot": false },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [{ "emoji": { "id": null, "name": "👍" }, "count": 4 }],
+      "mentions": [],
+      "reference": null
+    },
+    {
+      "id": "910000000000000102",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:04:37+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "تمام، هبدأ أراجع التقارير اللي جت النهاردة. في حدث سبام في روم الشات العام واتعامل معاه.",
+      "author": { "id": "800000000000000012", "name": "juna", "nickname": "Juna", "color": "#EB459E", "isBot": false },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": null
+    },
+    {
+      "id": "910000000000000103",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:05:02+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Caught the same user dropping invites again: https://discord.gg/spamserver-example and a suspicious token string MTIzNDU2Nzg5MDEyMzQ1Njc4.OAbcDe.xK9FAKEFAKEFAKEFAKEFAKEFAKE01 — both removed.",
+      "author": { "id": "800000000000000011", "name": "kite", "nickname": "Kite", "color": "#5865F2", "isBot": false },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": { "messageId": "910000000000000102", "channelId": "900000000000000002", "guildId": "900000000000000001" }
+    },
+    {
+      "id": "910000000000000104",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:05:40+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "User ID 812345678901234567 muted for 24h. Screenshot attached.",
+      "author": { "id": "800000000000000011", "name": "kite", "nickname": "Kite", "color": "#5865F2", "isBot": false },
+      "attachments": [
+        { "id": "920000000000000201", "url": "https://cdn.example.invalid/evidence/mute-proof.png", "fileName": "mute-proof.png", "fileSizeBytes": 184320 }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": null
+    },
+    {
+      "id": "910000000000000105",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:07:19+00:00",
+      "timestampEdited": "2026-12-10T18:09:00+00:00",
+      "isPinned": false,
+      "content": "Auto-mod summary for today:",
+      "author": { "id": "800000000000000013", "name": "beacon", "nickname": "Beacon", "color": null, "isBot": true },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "AutoMod Daily Summary",
+          "url": "",
+          "timestamp": null,
+          "description": "Filtered messages and actions taken in the last 24 hours.",
+          "color": "#57F287",
+          "author": { "name": "Beacon AutoMod" },
+          "thumbnail": null,
+          "images": [],
+          "fields": [
+            { "name": "Spam blocked", "value": "17 messages", "isInline": true },
+            { "name": "روابط محظورة", "value": "5 روابط", "isInline": true },
+            { "name": "Warnings", "value": "3 issued", "isInline": true },
+            { "name": "Note", "value": "أكثر وقت فيه سبام كان بعد الساعة 11 بالليل", "isInline": false }
+          ],
+          "footer": { "text": "Beacon AutoMod · sample data" }
+        }
+      ],
+      "stickers": [],
+      "reactions": [
+        { "emoji": { "id": null, "name": "🔥" }, "count": 2 },
+        { "emoji": { "id": null, "name": "✅" }, "count": 5 }
+      ],
+      "mentions": [],
+      "reference": null
+    },
+    {
+      "id": "910000000000000106",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:12:55+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "شغل عالي كالعادة 😂 عينك على روم الدعم الليلة؟",
+      "author": { "id": "800000000000000014", "name": "raven", "nickname": "Raven", "color": "#FEE75C", "isBot": false },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": { "messageId": "910000000000000105", "channelId": "900000000000000002", "guildId": "900000000000000001" }
+    },
+    {
+      "id": "910000000000000107",
+      "type": "Default",
+      "timestamp": "2026-12-10T18:14:03+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "```\n/mute @user 24h spam-links\n/warn @user read #rules\n```\nDone — إن شاء الله الهدوء يستمر.",
+      "author": { "id": "800000000000000011", "name": "kite", "nickname": "Kite", "color": "#5865F2", "isBot": false },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [{ "emoji": { "id": null, "name": "💪" }, "count": 3 }],
+      "mentions": [],
+      "reference": null
+    }
+  ],
+  "messageCount": 7
+}
