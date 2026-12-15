@@ -43,14 +43,14 @@ export function redactText(text) {
 /**
  * Return a redacted deep copy of a parsed log model.
  * @param {object} model  output of parseLog()
- * @param {{anonymize?:boolean, memberLabel?:string}} options
+ * @param {{anonymize?:boolean, scrub?:boolean, memberLabel?:string}} options
  *   anonymize: replace author names with stable "Member N" labels and drop colors.
  *   memberLabel: base label for anonymized members (default "Member").
  */
 const ANON_COLORS = ['#5865F2', '#57F287', '#FEE75C', '#EB459E', '#ED4245', '#F47FFF', '#FF8C42', '#3BA55D', '#1ABC9C', '#E91E63'];
 
 export function redactModel(model, options = {}) {
-  const { anonymize = false, memberLabel = 'Member' } = options;
+  const { anonymize = false, scrub = true, memberLabel = 'Member' } = options;
   const totals = {};
   const alias = new Map();
 
@@ -63,6 +63,7 @@ export function redactModel(model, options = {}) {
   };
 
   const clean = (text) => {
+    if (!scrub) return text;
     const { text: out, counts } = redactText(text);
     for (const [k, v] of Object.entries(counts)) totals[k] = (totals[k] || 0) + v;
     return out;

@@ -14,7 +14,7 @@ import { buildStandaloneHtml } from '../js/exporter.js';
 import { t } from '../js/i18n.js';
 import {
   TEMPLATES, templateByKey, emptyEmbed, validateEmbed,
-  toApiJson, toApiJsonString, toDiscordJs, LIMITS,
+  toApiJson, toApiJsonString, toDiscordJs, toDiscordPy, fromApiJson, LIMITS,
 } from '../js/composer.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -27,7 +27,8 @@ function check(name, cond) {
 }
 
 // ---------- composer: templates ----------
-check('composer: 5 moderation templates', TEMPLATES.length === 5);
+check('composer: 28 unique templates in 8 categories', TEMPLATES.length === 28 && new Set(TEMPLATES.map((item) => item.key)).size === 28 && new Set(TEMPLATES.map((item) => item.group)).size === 8);
+check('composer: 5 moderation templates retained', TEMPLATES.filter((item) => item.group === 'moderation').length === 5);
 check('composer: every template has EN+AR names', TEMPLATES.every((x) => x.names.en && x.names.ar));
 check('composer: templateByKey finds ban', templateByKey('ban').key === 'ban');
 check('composer: unknown template returns null', templateByKey('nope') === null);
@@ -62,6 +63,20 @@ check('codegen: API wraps in embeds array', JSON.parse(toApiJsonString(banEn)).e
 check('codegen: empty fields omitted', !('fields' in toApiJson(emptyEmbed())));
 check('codegen: valid JSON', (() => { try { JSON.parse(toApiJsonString(banAr)); return true; } catch { return false; } })());
 
+check('discord.py flags and fields are rendered', toDiscordPy(banEn).includes('inline=True') && toDiscordPy(banEn).includes('timestamp=discord.utils.utcnow()'));
+const sampleImage = { ...banEn, image: 'https://example.com/image.png', thumbnail: 'https://example.com/mark.png' };
+const iso = '2026-12-15T07:45:00.000Z';
+const imported = fromApiJson(toApiJsonString(sampleImage, iso));
+check('image export in all 3 formats', JSON.parse(toApiJsonString(sampleImage)).embeds[0].image.url === sampleImage.image && toDiscordJs(sampleImage).includes('.setImage(') && toDiscordPy(sampleImage).includes('.set_image('));
+check('single embed JSON round-trip preserves media/fields/timestamp', toApiJsonString(imported, imported.timestamp) === toApiJsonString(sampleImage, iso));
+check('raw embed input accepted', fromApiJson('{"title":"Hi"}').title === 'Hi');
+check('bad links are rejected', validateEmbed({ ...banEn, thumbnail: 'javascript:example' }).length > 0 && validateEmbed({ ...banEn, image: 'https://name:secret@example.com/photo' }).length > 0);
+check('incomplete fields are blocked', validateEmbed({ ...emptyEmbed(), fields: [{ name: 'Some title', value: '', inline: false }] }).length === 1);
+check('blank field UI rows are left out of exports', !toApiJson({ ...emptyEmbed(), fields: [{ name: '', value: '', inline:false }] }).fields);
+for (const raw of ['[]','null','{"embeds":[]}', '{"embeds":[{},{}]}','{"color":16777216}','{"timestamp":"?"}','{"footer":{"text":"hi","icon_url":"https://example.com"}}','{"url":"javascript:example"}']) {
+  check(`import rejects invalid/unsupported JSON ${raw}`, (() => { try { fromApiJson(raw); return false; } catch { return true; } })());
+}
+
 // ---------- parser ----------
 const sample = JSON.parse(readFileSync(join(root, 'sample/sample-log.json'), 'utf8'));
 const model = parseLog(sample);
@@ -84,9 +99,12 @@ check('rtl: empty is ltr', textDirection('') === 'ltr');
 check('rtl: hasArabic works', hasArabic('مرحبا') && !hasArabic('hello'));
 
 // ---------- redact ----------
-const dirty = 'token MTIzNDU2Nzg5MDEyMzQ1Njc4.OAbcDe.xK9FAKEFAKEFAKEFAKEFAKEFAKE01 invite https://discord.gg/spamserver-example id 812345678901234567 mail me@example.com hook https://discord.com/api/webhooks/123/abc';
+// Generate a synthetic shape at runtime. No usable credentials are stored in this test.
+const tokenMarker = 'Sample';
+const fakeToken = ['A'.repeat(24), tokenMarker, 'Z'.repeat(30)].join('.');
+const dirty = `token ${fakeToken} invite https://discord.gg/spamserver-example id 812345678901234567 mail me@example.com hook https://discord.com/api/webhooks/123/abc`;
 const { text: cleaned, counts } = redactText(dirty);
-check('redact: token removed', !cleaned.includes('OAbcDe') && counts.token === 1);
+check('redact: token removed', !cleaned.includes(tokenMarker) && counts.token === 1);
 check('redact: invite removed', !cleaned.includes('spamserver-example') && counts.invite === 1);
 check('redact: snowflake masked', !cleaned.includes('812345678901234567') && counts.snowflake >= 1);
 check('redact: email hidden', !cleaned.includes('me@example.com') && counts.email === 1);
@@ -134,7 +152,7 @@ check('export: full document', standalone.startsWith('<!doctype html>') && stand
 check('export: rtl document for Arabic', standalone.includes('<html lang="ar" dir="rtl">'));
 check('export: styles inlined', standalone.includes(':root'));
 check('export: anonymized in export', standalone.includes('Member 1') && !standalone.includes('kite'));
-check('export: secrets do not survive', !standalone.includes('OAbcDe') && !standalone.includes('spamserver-example') && !standalone.includes('812345678901234567'));
+check('export: secrets do not survive', !standalone.includes(tokenMarker) && !standalone.includes('spamserver-example') && !standalone.includes('812345678901234567'));
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
