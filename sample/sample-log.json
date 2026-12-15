@@ -39,7 +39,7 @@
       "timestamp": "2026-12-10T18:05:02+00:00",
       "timestampEdited": null,
       "isPinned": false,
-      "content": "Caught the same user dropping invites again: https://discord.gg/spamserver-example and a suspicious token string MTIzNDU2Nzg5MDEyMzQ1Njc4.OAbcDe.xK9FAKEFAKEFAKEFAKEFAKEFAKE01 — both removed.",
+      "content": "Caught the same user dropping invites again: https://discord.gg/spamserver-example and a suspicious token string [synthetic token omitted] — both removed.",
       "author": { "id": "800000000000000011", "name": "kite", "nickname": "Kite", "color": "#5865F2", "isBot": false },
       "attachments": [],
       "embeds": [],
