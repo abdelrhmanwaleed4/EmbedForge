@@ -4,84 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>EmbedForge — Discord log embed composer</title>
+<meta name="description" content="Build Discord embeds for any channel. Live preview, bilingual templates and code export without a Discord login.">
+<meta name="theme-color" content="#030303">
+<title>EmbedForge Studio</title>
+<link rel="stylesheet" href="css/font-data.css">
 <link rel="stylesheet" href="css/app.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23262626'/%3E%3Cpath d='M16 5 25 10v12l-9 5-9-5V10zM7 10l9 5 9-5m-9 5v12' stroke='%23f4f4f4' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
+<svg aria-hidden="true" width="0" height="0" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10m-4.5-8 4.5 2.5 4.5-2.5"/></symbol>
+  <symbol id="i-templates" viewBox="0 0 24 24"><path d="M3.5 3.5h6v6h-6zm11 0h6v6h-6zm-11 11h6v6h-6zm11 0h6v6h-6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4 4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 6-6 6 6 6m6-12 6 6-6 6"/></symbol>
+</svg>
 <header class="app-header">
-  <span class="app-logo">Embed<span class="lens">Forge</span></span>
-  <span class="app-tagline" data-i18n="tagline"></span>
-  <nav class="tabs">
-    <button class="tab active" id="tab-composer" data-i18n="tabComposer"></button>
-    <button class="tab" id="tab-viewer" data-i18n="tabViewer"></button>
-  </nav>
-  <button class="secondary" id="btn-lang"></button>
+  <div class="header-inner">
+    <a class="brand" href="./" id="brand-link"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span class="app-logo">Embed<span>Forge</span></span></a>
+    <nav class="tabs" data-i18n-aria="workspace">
+      <button class="tab active" id="tab-composer" data-i18n="tabComposer" aria-pressed="true"></button>
+      <button class="tab" id="tab-viewer" data-i18n="tabViewer" aria-pressed="false"></button>
+    </nav>
+    <button class="secondary locale" id="btn-lang"></button>
+  </div>
 </header>
 
-<div class="error-banner hidden" id="error"></div>
-
-<!-- ================= Composer ================= -->
-<main id="composer-pane" class="composer-layout">
-  <section class="pane form-pane">
-    <h2 data-i18n="templates"></h2>
-    <select id="template-select" class="select"></select>
-
-    <h2 data-i18n="fTitle"></h2>
-    <div class="with-count"><input id="f-title" maxlength="600"><span class="counter" id="count-title"></span></div>
-
-    <h2 data-i18n="fDescription"></h2>
-    <div class="with-count"><textarea id="f-description" rows="3"></textarea><span class="counter" id="count-description"></span></div>
-
-    <div class="grid-2">
-      <div>
-        <h2 data-i18n="fColor"></h2>
-        <div class="color-row">
-          <input type="color" id="f-color" value="#5865F2">
-          <input id="f-color-hex" class="mono" placeholder="#5865F2">
+<div class="error-banner hidden" id="error" role="alert"></div>
+<main id="composer-pane" class="studio-shell">
+  <section class="studio-intro" aria-labelledby="studio-title">
+    <div class="work-breadcrumb">
+      <div class="studio-mark" aria-hidden="true"><svg><use href="#i-mark"/></svg></div>
+      <h1 id="studio-title" dir="ltr">EmbedForge</h1>
+      <p class="intro-caption" data-i18n="identityCaption"></p>
+    </div>
+    <div class="workspace-meta"><p id="toolbar-context" class="current-preset"></p><div class="workspace-actions">
+      <button class="secondary" id="import-open" data-i18n="importJson"></button>
+      <button class="primary" id="template-open" type="button" aria-haspopup="dialog"><svg><use href="#i-templates"/></svg><span data-i18n="browseTemplates"></span></button>
+    </div></div>
+  </section>
+  <div class="composer-layout">
+    <section class="preview-pane" id="live-card" aria-labelledby="preview-heading">
+      <div class="preview-stage">
+        <div class="stage-head"><div class="stage-label"><span class="preview-icon"><svg><use href="#i-eye"/></svg></span><h2 id="preview-heading" data-i18n="preview"></h2></div><span class="live-badge"><span class="light-dot"></span><span data-i18n="live"></span></span></div>
+        <div class="stage-content">
+          <div class="discord-window"><div class="channel-bar"><span class="channel-symbol" aria-hidden="true">#</span><span data-i18n="previewChannel"></span></div><div class="preview-box" id="preview"></div></div>
         </div>
+        <div class="stage-foot"><span class="preview-validation" id="preview-status"></span><a class="mobile-edit" href="#edit-heading" data-i18n="editJump"></a></div>
       </div>
-      <div>
-        <h2 data-i18n="fAuthor"></h2>
-        <input id="f-author">
+      <details class="export-box" id="export-details">
+        <summary><svg><use href="#i-code"/></svg><span data-i18n="code"></span><span class="export-label" dir="ltr">JS / PY / JSON</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+        <div class="export-body">
+          <div class="code-tabs" data-i18n-aria="code">
+            <button class="tab active" id="code-tab-js" aria-pressed="true">discord.js</button>
+            <button class="tab" id="code-tab-py" aria-pressed="false">discord.py</button>
+            <button class="tab" id="code-tab-json" aria-pressed="false">API JSON</button>
+          </div>
+          <pre class="code-output" id="code-output" tabindex="0"></pre>
+          <div class="output-actions"><button class="secondary" id="download-json" data-i18n="downloadJson"></button><button class="copy-btn" id="btn-copy" data-i18n="copy"></button></div>
+          <span id="copy-feedback" class="sr-only" aria-live="polite"></span>
+        </div>
+      </details>
+    </section>
+    <section class="pane form-pane" aria-labelledby="edit-heading">
+      <div class="pane-head"><div><h2 id="edit-heading" data-i18n="editHeading"></h2><p id="editor-context"></p></div><a class="back-preview" href="#live-card"><svg><use href="#i-eye"/></svg><span data-i18n="preview"></span></a></div>
+      <div class="form-inner">
+        <div class="label-row"><label for="f-title" data-i18n="fTitle"></label><span class="counter" id="count-title"></span></div>
+        <input id="f-title" dir="auto" autocomplete="off" aria-describedby="count-title" data-i18n-placeholder="titlePlaceholder">
+        <div class="label-row"><label for="f-description" data-i18n="fDescription"></label><span class="counter" id="count-description"></span></div>
+        <textarea id="f-description" dir="auto" rows="4" aria-describedby="count-description" data-i18n-placeholder="descriptionPlaceholder"></textarea>
+        <div class="grid-2 form-row">
+          <div><label for="f-color-hex" data-i18n="fColor"></label><div class="color-row"><input type="color" id="f-color" value="#5865F2" data-i18n-aria="fColor"><input id="f-color-hex" class="mono" dir="ltr" placeholder="#5865F2"></div></div>
+          <div><label for="f-author" data-i18n="fAuthor"></label><input id="f-author" dir="auto" autocomplete="off"></div>
+        </div>
+        <details class="detail-card" id="details-card">
+          <summary><span data-i18n="detailTitle"></span><span class="details-plus" aria-hidden="true">+</span></summary>
+          <div class="details-body grid-2">
+            <div><label for="f-footer" data-i18n="fFooter"></label><input id="f-footer" dir="auto"></div>
+            <div><label for="f-url" data-i18n="fUrl"></label><input id="f-url" inputmode="url" class="mono" dir="ltr" placeholder="https://…"></div>
+            <div><label for="f-image" data-i18n="fImage"></label><input id="f-image" inputmode="url" class="mono" dir="ltr" placeholder="https://…"></div>
+            <div><label for="f-thumbnail" data-i18n="fThumbnail"></label><input id="f-thumbnail" inputmode="url" class="mono" dir="ltr" placeholder="https://…"></div>
+            <p class="media-note" data-i18n="mediaNote"></p>
+            <label class="toggle"><input type="checkbox" id="f-timestamp"><span data-i18n="fTimestamp"></span></label>
+          </div>
+        </details>
+        <div class="field-head"><h3 data-i18n="fields"></h3><button class="secondary small" id="btn-add-field" data-i18n="addField"></button></div>
+        <div id="fields-list"></div>
+        <div id="warnings" class="warnings" aria-live="polite"></div>
       </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <h2 data-i18n="fFooter"></h2>
-        <input id="f-footer">
-      </div>
-      <div>
-        <h2 data-i18n="fUrl"></h2>
-        <input id="f-url" class="mono" placeholder="https://…">
-      </div>
-    </div>
-
-    <label class="toggle"><input type="checkbox" id="f-timestamp" checked><span data-i18n="fTimestamp"></span></label>
-
-    <h2 data-i18n="fields"></h2>
-    <div id="fields-list"></div>
-    <button class="secondary" id="btn-add-field" data-i18n="addField"></button>
-
-    <div id="warnings" class="warnings"></div>
-  </section>
-
-  <section class="pane preview-pane">
-    <h2 data-i18n="preview"></h2>
-    <div class="preview-box" id="preview"></div>
-
-    <h2 data-i18n="code"></h2>
-    <div class="code-tabs">
-      <button class="tab active" id="code-tab-js">discord.js</button>
-      <button class="tab" id="code-tab-json">API JSON</button>
-      <button class="copy-btn" id="btn-copy" data-i18n="copy"></button>
-    </div>
-    <pre class="code-output" id="code-output"></pre>
-  </section>
+    </section>
+  </div>
+  <div class="project-grid">
+    <article class="project-card"><span class="project-icon" aria-hidden="true">◈</span><div><div class="eyeline" data-i18n="botSpotlight"></div><h2>FVox</h2><p data-i18n="fvoxCopy"></p><a href="https://fvox-dashboard.vercel.app" target="_blank" rel="noopener noreferrer"><span data-i18n="openFvox"></span><svg><use href="#i-arrow"/></svg></a></div></article>
+    <article class="project-card"><span class="project-icon" aria-hidden="true">↗</span><div><div class="eyeline" data-i18n="byCreator"></div><h2 data-i18n="contactTitle"></h2><p data-i18n="contactCopy"></p><a href="https://abdelrhman-hub.vercel.app" target="_blank" rel="noopener noreferrer"><span data-i18n="openContact"></span><svg><use href="#i-arrow"/></svg></a></div></article>
+  </div>
 </main>
 
-<!-- ================= Viewer ================= -->
 <main id="viewer-pane" hidden>
   <div class="controls viewer-controls" id="viewer-controls" hidden>
     <label class="toggle"><input type="checkbox" id="opt-anonymize"><span data-i18n="anonymize"></span></label>
@@ -107,6 +127,24 @@
   <section class="messages" id="messages"></section>
 </main>
 
+<footer class="studio-footer"><span>EmbedForge</span><span data-i18n="footerPrivacy"></span><a href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></footer>
+<dialog id="template-dialog" aria-labelledby="lib-heading">
+  <div class="library-head"><div><h2 id="lib-heading" data-i18n="templates"></h2><p id="library-count"></p></div><button class="secondary icon-close" id="template-close" type="button" data-i18n-aria="cancel">×</button></div>
+  <label class="library-search"><svg><use href="#i-search"/></svg><input id="template-search" type="search" data-i18n-placeholder="templateSearch" data-i18n-aria="templateSearch"></label>
+  <div id="group-choices" class="group-choices"></div>
+  <div class="template-pick" hidden><label for="template-select" data-i18n="preset"></label><select id="template-select" class="select"></select></div>
+  <div id="template-list" class="template-list" data-i18n-aria="templates"></div>
+  <button class="secondary blank-btn" id="blank-embed" type="button"><span aria-hidden="true">＋</span> <span data-i18n="blank"></span></button>
+</dialog>
+<dialog id="import-dialog" aria-labelledby="import-heading">
+  <form id="import-form">
+    <h2 id="import-heading" data-i18n="importJson"></h2>
+    <p data-i18n="importHint"></p>
+    <label class="sr-only" for="import-text" data-i18n="importJson"></label><textarea id="import-text" dir="ltr" rows="8" spellcheck="false" required placeholder='{ "embeds": [ … ] }'></textarea>
+    <p id="import-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="secondary" type="button" id="import-close" data-i18n="cancel"></button><button type="submit" data-i18n="importApply"></button></div>
+  </form>
+</dialog>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
