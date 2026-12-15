@@ -115,7 +115,10 @@ const names = new Set(anon.messages.map((m) => m.author.name));
 check('redact: anonymized names', [...names].every((n) => n.startsWith('Member ')));
 check('redact: anonymization stable per author', anon.messages[0].author.name === anon.messages[2].author.name);
 check('redact: model untouched by anonymize', model.messages[0].author.name === 'Kite');
-check('redact: counts aggregated', (redactionCounts.token || 0) >= 1 && (redactionCounts.invite || 0) >= 1);
+check('redact: sample invite counts aggregated', (redactionCounts.invite || 0) >= 1);
+const modelWithSyntheticToken = { ...model, messages: model.messages.map((m, i) => i === 0 ? { ...m, content: `${m.content} ${fakeToken}` } : m) };
+const simulated = redactModel(modelWithSyntheticToken, { anonymize: true });
+check('redact: synthetic token counts aggregated', (simulated.redactionCounts.token || 0) >= 1);
 check('redact: reply links survive anonymize', (renderModel(anon, { lang: 'en', t: t('en') }).match(/reply-line/g) || []).length === 2);
 check('redact: anonymized members get distinct colors', new Set(anon.messages.map((m) => m.author.color)).size >= 3);
 
