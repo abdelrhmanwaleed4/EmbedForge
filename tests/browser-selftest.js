@@ -11,9 +11,12 @@ export async function runSelfTest() {
 
   try {
     // 1. Pick a template through the real select element.
+    $('template-open').click();
+    document.querySelector('[data-key=moderation]').click();
     const select = $('template-select');
     select.value = 'ban';
     select.dispatchEvent(new Event('change'));
+    $('template-close').click();
     check('template prefill fills title input', $('f-title').value === 'Member banned');
     check('preview shows template title', $('preview').textContent.includes('Member banned'));
 
@@ -26,6 +29,7 @@ export async function runSelfTest() {
     check('edit updates discord.js output', $('code-output').textContent.includes(marker));
 
     // 3. Switch to the API JSON tab and validate the payload.
+    $('export-details').open = true;
     $('code-tab-json').click();
     const payload = JSON.parse($('code-output').textContent);
     check('JSON tab produces parseable payload', Array.isArray(payload.embeds) && payload.embeds.length === 1);
