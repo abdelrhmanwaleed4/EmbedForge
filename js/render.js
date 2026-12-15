@@ -45,11 +45,12 @@ export function renderEmbed(embed) {
   const parts = [];
   const color = embed.color && /^#[0-9a-fA-F]{3,8}$/.test(embed.color) ? embed.color : '#5865F2';
   parts.push(`<div class="embed" style="border-inline-start-color:${color}">`);
+  if (embed.thumbLabel) parts.push(`<div class="embed-media thumbnail">${escapeHtml(embed.thumbLabel)}</div>`);
   if (embed.author) parts.push(`<div class="embed-author">${escapeHtml(embed.author)}</div>`);
   if (embed.title) {
     const title = escapeHtml(embed.title);
     parts.push(
-      embed.url && /^https?:\/\//.test(embed.url)
+      embed.url && /^https?:\/\//i.test(embed.url)
         ? `<a class="embed-title" href="${escapeHtml(embed.url)}" target="_blank" rel="noopener noreferrer nofollow">${title}</a>`
         : `<div class="embed-title">${title}</div>`
     );
@@ -67,6 +68,7 @@ export function renderEmbed(embed) {
     }
     parts.push('</div>');
   }
+  if (embed.imageLabel) parts.push(`<div class="embed-media">${escapeHtml(embed.imageLabel)}</div>`);
   if (embed.footer) parts.push(`<div class="embed-footer">${escapeHtml(embed.footer)}</div>`);
   parts.push('</div>');
   return parts.join('');
